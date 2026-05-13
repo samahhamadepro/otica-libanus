@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ótica Libanu's | Sua VISÃO, nossa PAIXÃO!</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-red: #CC0000;
+            --dark-gray: #2D2D2D;
+            --light-gray: #F4F4F4;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-gray);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        .btn-header {
+            background: #25D366;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+        }
+
+        .btn-header:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background-color: var(--primary-red);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 60px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Círculos Flutuantes de Fundo */
+        .hero::before, .hero::after {
+            content: '';
+            position: absolute;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            z-index: 0;
+        }
+        .hero::before { width: 300px; height: 300px; top: -100px; left: -100px; }
+        .hero::after { width: 450px; height: 450px; bottom: -150px; right: -100px; }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+
+        .btn-main {
+            background: var(--white);
+            color: var(--primary-red);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 1rem;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-main:hover {
+            transform: scale(1.05);
+            background: var(--light-gray);
+        }
+
+        /* --- DIFERENCIAIS --- */
+        .features {
+            padding: 80px 5%;
+            background: var(--white);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: -50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- SOBRE --- */
+        .about {
+            padding: 80px 5%;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            background-color: var(--light-gray);
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Representação visual dos círculos flutuantes solicitados */
+        .circle-img {
+            width: 350px;
+            height: 350px;
+            background: var(--primary-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .circle-decor {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 5px solid var(--primary-red);
+            border-radius: 50%;
+            top: -20px;
+            right: 0;
+        }
+
+        .about-text {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 5% 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 40px;
+        }
+
+        .footer-info h4 {
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .footer-info p {
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links ul li a:hover {
+            opacity: 1;
+            color: var(--primary-red);
+        }
+
+        .legal-box {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* Modal Simples para Links Legais */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 30px;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 15px;
+            color: var(--dark-gray);
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            float: right;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* --- RESPONSIVIDADE --- */
+        @media (max-width: 768px) {
+            header { padding: 1rem 5%; }
+            nav { display: none; } /* Simplicidade mobile */
+            .hero h1 { font-size: 2.2rem; }
+            .about-image { order: 2; }
+            .circle-img { width: 250px; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Ótica Libanu's</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#diferenciais">Diferenciais</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/556282342345" class="btn-header" target="_blank">
+            <i class="fab fa-whatsapp"></i> WhatsApp
+        </a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Sua VISÃO,<br>nossa PAIXÃO!</h1>
+            <p>Qualidade e precisão em óculos de grau e sol há mais de 10 anos em Goiânia. Enxergue o melhor da vida com quem é especialista.</p>
+            <a href="https://wa.me/556282342345" class="btn-main" target="_blank">Falar com Atendimento</a>
+        </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="features" id="diferenciais">
+        <div class="feature-card">
+            <i class="fas fa-glasses"></i>
+            <h3>Óculos de Grau e Sol</h3>
+            <p>Coleções exclusivas com as melhores marcas e design moderno.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-eye"></i>
+            <h3>Lentes de Contato</h3>
+            <p>Lentes de alta performance para o seu máximo conforto visual.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-certificate"></i>
+            <h3>Atendimento Especializado</h3>
+            <p>Equipe qualificada para oferecer a melhor solução técnica.</p>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section class="about" id="sobre">
+        <div class="about-image">
+            <div class="circle-img">
+                <i class="fas fa-eye" style="font-size: 5rem;"></i>
+                <div class="circle-decor"></div>
+            </div>
+        </div>
+        <div class="about-text">
+            <h2>Referência em Saúde Visual em Goiânia</h2>
+            <p>A <strong>Ótica Libanu's</strong> (nome fantasia da Ótica Santos Ltda) é sinônimo de confiança e precisão. Localizados estrategicamente no Setor Aeroporto, dedicamos nossa expertise para cuidar da sua visão.</p>
+            <p style="margin-top: 1rem;">Combinamos tecnologia de ponta na montagem de lentes com um atendimento humano e personalizado que você só encontra aqui.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h4>Ótica Libanu's</h4>
+                <p><strong>Razão Social:</strong> Ótica Santos Ltda</p>
+                <p><strong>CNPJ:</strong> 31.897.352/0001-15</p>
+                <p><strong>E-mail:</strong> contato@oticalibanus.com.br</p>
+            </div>
+            <div class="footer-info">
+                <h4>Endereço</h4>
+                <p>Avenida Doutor Ismerino Soares de Carvalho, nº 439</p>
+                <p>Qd 8A Lt 16 Sala 03, Setor Aeroporto</p>
+                <p>Goiânia, Goiás - CEP 74075-040</p>
+            </div>
+            <div class="footer-links">
+                <h4>Institucional</h4>
+                <ul>
+                    <li><a href="javascript:void(0)" onclick="openModal('termos')">Termos de Uso</a></li>
+                    <li><a href="javascript:void(0)" onclick="openModal('privacidade')">Política de Privacidade</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="legal-box">
+            &copy; 2026 Ótica Libanu's - Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Modais Legais -->
+    <div id="modalLegal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div id="modalText"></div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(tipo) {
+            const modal = document.getElementById('modalLegal');
+            const textDiv = document.getElementById('modalText');
+            
+            if(tipo === 'termos') {
+                textDiv.innerHTML = `
+                    <h2>Termos de Uso</h2><br>
+                    <p>O site é operado pela Ótica Libanu's. Ao acessar, o usuário concorda com as leis locais de Goiânia-GO. O uso de materiais contidos neste site é apenas para fins informativos e de consulta de produtos e serviços prestados pela Ótica Santos Ltda.</p>
+                `;
+            } else {
+                textDiv.innerHTML = `
+                    <h2>Política de Privacidade</h2><br>
+                    <p>Coletamos dados apenas para fins de atendimento via WhatsApp mediante seu consentimento ao clicar em nossos links de contato. Seguimos rigorosamente as normas de proteção de dados brasileiras (LGPD). Política efetiva a partir de 13 de Maio de 2026.</p>
+                `;
+            }
+            modal.style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('modalLegal').style.display = "none";
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalLegal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
